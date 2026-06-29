@@ -1,0 +1,17 @@
+{
+  "name": "microservice-assignment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NestJS microservices (product + order) with a Next.js dynamic-form client",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend/product-service install && npm --prefix backend/order-service install && npm --prefix client install",
+    "build:all": "npm --prefix backend/product-service run build && npm --prefix backend/order-service run build && npm --prefix client run build",
+    "start:product": "npm --prefix backend/product-service run start:dev",
+    "start:order": "npm --prefix backend/order-service run start:dev",
+    "start:client": "npm --prefix client run dev",
+    "dev": "concurrently -n product,order,client -c blue,magenta,green \"npm:start:product\" \"npm:start:order\" \"npm:start:client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
